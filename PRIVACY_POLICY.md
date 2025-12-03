@@ -53,8 +53,8 @@ We may update this privacy policy from time to time. Any changes will be posted 
 
 ## Contact
 For questions about this privacy policy or the extension:
-- Create an issue on GitHub: [Your GitHub repo URL]
-- Email: [Your email address]
+- Create an issue on GitHub: https://github.com/ali-shah/plugin
+- Email: Contact via GitHub Issues
 
 ## Compliance
 This extension was developed with accessibility and privacy in mind, originally for UAE government websites to assist people of determination.

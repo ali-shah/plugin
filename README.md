@@ -125,10 +125,18 @@ plugin/
 - [ ] Internationalization (i18n)
 - [ ] Custom rules editor for advanced users
 
+## Repository
+
+GitHub: https://github.com/ali-shah/plugin
+
 ## License
 
-MIT (or specify your license)
+MIT
 
 ## Contributing
 
 Pull requests welcome! Please test thoroughly before submitting.
+
+## Issues
+
+Found a bug or have a feature request? Open an issue on GitHub: https://github.com/ali-shah/plugin/issues
