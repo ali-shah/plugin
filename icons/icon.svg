@@ -1,0 +1,31 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%">
+      <stop offset="0%" stop-color="#2196F3"/>
+      <stop offset="100%" stop-color="#1565C0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Full bleed background rectangle -->
+  <rect x="0" y="0" width="128" height="128" fill="url(#bg)"/>
+  
+  <!-- Large white accessibility person centered -->
+  <g transform="translate(64, 50)">
+    <circle cx="0" cy="0" r="16" fill="#FFFFFF"/>
+    <path d="M -30 15 L -14 15 L -14 52 L -20 72 L -12 74 L 0 50 L 12 74 L 20 72 L 14 52 L 14 15 L 30 15 L 24 22 L 24 30 L 14 26 M -14 26 L -24 30 L -24 22 Z" 
+          fill="#FFFFFF"/>
+  </g>
+  
+  <!-- Bottom ALT badge -->
+  <rect x="30" y="100" width="68" height="24" rx="12" fill="#FF9800" stroke="#F57C00" stroke-width="2"/>
+  <text x="64" y="117" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ALT</text>
+  
+  <!-- Top left image icon -->
+  <rect x="6" y="6" width="44" height="36" rx="4" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+  <circle cx="18" cy="18" r="6" fill="#FFF9C4"/>
+  <path d="M 6 38 L 18 24 L 28 32 L 38 20 L 50 42 L 6 42 Z" fill="#81C784"/>
+  
+  <!-- Corner sparkles -->
+  <circle cx="114" cy="14" r="4" fill="#FFC107"/>
+  <circle cx="123" cy="23" r="3" fill="#FFC107" opacity="0.8"/>
+</svg>

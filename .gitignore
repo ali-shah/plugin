@@ -1,0 +1,30 @@
+# Excluded files and directories
+node_modules/
+.DS_Store
+*.log
+
+# Build artifacts
+dist/
+
+# Temporary files
+temp-*.png
+icon.svg.png
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Test files (keep test.html in repo but can exclude if needed)
+# test.html
+
+# Generated icons - keep only the final PNGs, exclude generation scripts temp files
+icons/temp-*.png
