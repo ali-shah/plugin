@@ -237,39 +237,27 @@
     } catch (e) { debug('scanInitial', e); }
   }
 
-  function setupObserver() {
-    const mo = new MutationObserver(muts => {
-      for (const m of muts) {
-        if (m.type === 'childList') {
-          m.addedNodes.forEach(node => {
-            if (node.nodeType !== Node.ELEMENT_NODE) return;
-            const el = node;
-            if (el.tagName === 'IMG') processImage(el);
-            // images inside subtree
-            el.querySelectorAll && el.querySelectorAll('img').forEach(i => processImage(i));
-            // interactive elements
-            if (['BUTTON','A','INPUT','TEXTAREA','SELECT'].includes(el.tagName)) processInteractive(el);
-            el.querySelectorAll && el.querySelectorAll('button, a[href], input, textarea, select').forEach(e => processInteractive(e));
-          });
-        } else if (m.type === 'attributes') {
-          const target = m.target;
-          if (target && target.tagName === 'IMG' && (m.attributeName === 'src' || m.attributeName === 'data-src')) {
-            processImage(target);
-          }
-        }
+  async function init() {
+    try {
+      // Check if extension is enabled for this site
+      const hostname = location.hostname;
+      const { disabledSites = [] } = await chrome.storage.sync.get({ disabledSites: [] });
+      
+      if (disabledSites.includes(hostname)) {
+        debug('Extension disabled for this site:', hostname);
+        return;
       }
-    });
 
-    mo.observe(document.documentElement || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'data-src', 'alt'] });
+      // Delay initial scan slightly to allow initial content to settle
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(() => { scanInitial(); setupObserver(); }, 300);
+      } else {
+        window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { scanInitial(); setupObserver(); }, 200); });
+      }
+    } catch (e) { debug('init error', e); }
   }
 
-  // Delay initial scan slightly to allow initial content to settle
-  try {
-    if (document.readyState === 'complete' || document.readyState === 'interactive') {
-      setTimeout(() => { scanInitial(); setupObserver(); }, 300);
-    } else {
-      window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { scanInitial(); setupObserver(); }, 200); });
-    }
-  } catch (e) { debug('init error', e); }
+  // Run initialization
+  init();
 
 })();
